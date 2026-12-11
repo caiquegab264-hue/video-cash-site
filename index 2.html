@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VÍDEO CASH — 500+ Prompts para Vídeos Virais com IA</title>
+<meta name="claude:search" content="Página de vendas de infoproduto low-ticket de prompts para vídeo com IA. Landing page com VSL, stack de bônus, prova social, urgência e checkout. Estilo direto de resposta direta, cores escuras com destaque verde.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Palette: deep dark with electric green accent for urgency/CTA */
+:root {
+  --bg: #0a0a0f;
+  --bg-card: #12121a;
+  --bg-elevated: #1a1a26;
+  --text: #e8e8ed;
+  --text-muted: #9898a8;
+  --accent: #22c55e;
+  --accent-glow: rgba(34, 197, 94, 0.25);
+  --danger: #ef4444;
+  --gold: #f59e0b;
+  --border: rgba(255,255,255,0.08);
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- ============ URGENCY BAR ============ -->
+<style>
+.urgency-bar {
+  background: var(--danger);
+  color: #fff;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.urgency-bar span { font-variant-numeric: tabular-nums; }
+</style>
+<div class="urgency-bar">
+  🔥 OFERTA POR TEMPO LIMITADO — Acaba em <span id="timer">09:59</span> — Apenas <span id="stock">7</span> cópias restantes nesse preço
+</div>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 20px 32px;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-block;
+  background: var(--accent-glow);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(34,197,94,0.3);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+.hero h1 .highlight { color: var(--accent); }
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin: 0 auto 28px;
+  line-height: 1.5;
+}
+.hero-viewers {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+.hero-viewers strong { color: var(--accent); }
+</style>
+<section class="hero">
+  <div class="hero-badge">🚀 Novo — Dezembro 2026</div>
+  <h1>500+ Prompts Testados para Criar <span class="highlight">Vídeos Virais com IA</span> — Sem Câmera, Sem Edição, Sem Aparecer</h1>
+  <p class="hero-sub">As IAs de vídeo (Kling, Veo 3, Seedance) são absurdamente poderosas. Mas sem os prompts certos, você só vai gerar lixo genérico que ninguém assiste.</p>
+  <p class="hero-viewers">👁️ <strong id="viewers">312</strong> pessoas visualizando agora</p>
+</section>
+
+<!-- ============ VIDEO PLACEHOLDER ============ -->
+<style>
+.vsl-section {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+.vsl-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.vsl-box .play-btn {
+  width: 72px; height: 72px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 40px var(--accent-glow);
+  transition: transform 0.2s;
+}
+.vsl-box .play-btn:hover { transform: scale(1.08); }
+.vsl-box .play-btn svg { margin-left: 4px; }
+.vsl-label {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+</style>
+<section class="vsl-section">
+  <div class="vsl-box" id="vsl-container">
+    <!-- INSTRUCAO: Troque o VIDEO_ID pelo ID do seu video no YouTube ou Vimeo -->
+    <!-- Opcao 1: YouTube - troque VIDEO_ID pelo codigo do video -->
+    <!-- <iframe width="100%" height="100%" src="https://www.youtube.com/embed/VIDEO_ID?rel=0&modestbranding=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe> -->
+    <!-- Opcao 2: Vimeo - troque VIDEO_ID pelo codigo -->
+    <!-- <iframe src="https://player.vimeo.com/video/VIDEO_ID" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe> -->
+    <!-- Opcao 3: Video hospedado - troque pelo link do seu .mp4 -->
+    <!-- <video width="100%" height="100%" controls><source src="SEU_VIDEO.mp4" type="video/mp4"></video> -->
+    <!-- Enquanto nao tem video, mostra o placeholder: -->
+    <div class="play-btn" onclick="alert('Grave sua VSL e substitua este placeholder pelo video. Veja o roteiro no doc de modelagem.')">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+  </div>
+  <p class="vsl-label">Assista o video e descubra como criar videos virais com IA em 60 segundos</p>
+</section>
+
+<!-- ============ CTA BUTTON (reusable) ============ -->
+<style>
+.cta-wrap {
+  text-align: center;
+  padding: 0 20px 40px;
+}
+.cta-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 800;
+  padding: 18px 40px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 24px var(--accent-glow);
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--accent-glow); }
+.cta-btn small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-top: 4px;
+  opacity: 0.75;
+  text-transform: none;
+}
+.cta-secure {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+</style>
+<div class="cta-wrap">
+  <a href="COLE_SEU_LINK_KIWIFY_AQUI" class="cta-btn" target="_blank">SIM, QUERO MEUS 500+ PROMPTS POR APENAS R$ 19,90<small>Acesso imediato · Pagamento único · Garantia de 7 dias</small></a>
+  <p class="cta-secure">🔒 Pagamento 100% seguro · SSL criptografado</p>
+</div>
+
+<!-- ============ PAIN POINTS ============ -->
+<style>
+.section { max-width: 680px; margin: 0 auto; padding: 40px 20px; }
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+.pain-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pain-list li {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--danger);
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.pain-list li .icon { margin-right: 8px; }
+.pain-resolve {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+</style>
+<section class="section">
+  <h2 class="section-title">Você já tentou gerar um vídeo com IA e o resultado foi...</h2>
+  <ul class="pain-list">
+    <li><span class="icon">❌</span> Rosto deformado que parece alienígena</li>
+    <li><span class="icon">❌</span> Movimentos robóticos que denunciam "isso é IA"</li>
+    <li><span class="icon">❌</span> Vídeos genéricos que ninguém para pra assistir</li>
+    <li><span class="icon">❌</span> Horas jogadas fora testando prompts que não funcionam</li>
+  </ul>
+  <p class="pain-resolve">O problema não é a IA. É que você está usando ela sem as instruções certas.</p>
+</section>
+
+<!-- ============ PRODUCT INTRO ============ -->
+<style>
+.product-intro {
+  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(34,197,94,0.05) 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 28px;
+  margin-top: 8px;
+}
+.product-intro h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+.product-intro h2 .accent { color: var(--accent); }
+.product-intro p { color: var(--text-muted); margin-bottom: 20px; }
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.cat-chip {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+.cat-chip .num { color: var(--accent); display: block; font-size: 1.3rem; font-weight: 800; }
+</style>
+<section class="section">
+  <div class="product-intro">
+    <h2>Apresentamos o <span class="accent">VÍDEO CASH</span></h2>
+    <p>A maior biblioteca de prompts de vídeo IA em português. São 500+ prompts testados e organizados por categoria, prontos para copiar, colar e gerar vídeos hiper-realistas em menos de 60 segundos.</p>
+    <div class="category-grid">
+      <div class="cat-chip"><span class="num">70+</span>Talking Head</div>
+      <div class="cat-chip"><span class="num">65+</span>Produto</div>
+      <div class="cat-chip"><span class="num">60+</span>UGC</div>
+      <div class="cat-chip"><span class="num">55+</span>Lifestyle</div>
+      <div class="cat-chip"><span class="num">60+</span>Antes/Depois</div>
+      <div class="cat-chip"><span class="num">70+</span>Storytelling</div>
+      <div class="cat-chip"><span class="num">65+</span>Hooks</div>
+      <div class="cat-chip"><span class="num">55+</span>B-Roll</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 STEPS ============ -->
+<style>
+.steps { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+.step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+.step-num {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  background: var(--accent);
+  color: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.step-text h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.step-text p { font-size: 0.9rem; color: var(--text-muted); }
+</style>
+<section class="section">
+  <h2 class="section-title">Simples como 1, 2, 3</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        <h3>Acesse a biblioteca</h3>
+        <p>Escolha a categoria do vídeo que precisa (UGC, produto, talking head, hook...)</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        <h3>Copie o prompt</h3>
+        <p>Cole na IA de sua escolha (Kling, Veo 3 ou Seedance) e troque as variáveis</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        <h3>Gere e publique</h3>
+        <p>Em menos de 1 minuto você tem um vídeo profissional pronto pra postar ou vender</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS GALLERY ============ -->
+<style>
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.gallery-item {
+  aspect-ratio: 9/16;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gallery-item .label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  padding: 20px 8px 8px;
+  font-size: 0.7rem;
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+}
+</style>
+<section class="section">
+  <h2 class="section-title">Veja o que esses prompts geram</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="A-Brazilian-woman-in-her-30s-with-dark-w.png" alt="Talking Head"><div class="label">Talking Head</div></div>
+    <div class="gallery-item"><img src="A-premium-skincare-bottle-floating-and-r.png" alt="Produto"><div class="label">Produto</div></div>
+    <div class="gallery-item"><img src="A-young-man-in-his-20s-with-short-beard.png" alt="UGC"><div class="label">UGC</div></div>
+    <div class="gallery-item"><img src="Aerial-drone-shot-of-Rio-de-Janeiro-city.png" alt="B-Roll"><div class="label">B-Roll</div></div>
+    <div class="gallery-item"><img src="Split-screen-before-and-after-Left-side.png" alt="Antes e Depois"><div class="label">Antes/Depois</div></div>
+    <div class="gallery-item"><img src="A-fit-woman-in-her-late-20s-wearing-athl.png" alt="Lifestyle"><div class="label">Lifestyle</div></div>
+    <div class="gallery-item"><img src="Extreme-close-up-slow-motion-of-coffee-b.png" alt="Cinematic"><div class="label">Cinematic</div></div>
+    <div class="gallery-item"><img src="A-professional-man-in-his-40s-wearing-a.png" alt="Expert"><div class="label">Expert</div></div>
+  </div>
+</section>
+
+<!-- ============ CTA 2 ============ -->
+<div class="cta-wrap">
+  <a href="COLE_SEU_LINK_KIWIFY_AQUI" class="cta-btn" target="_blank">SIM, QUERO CRIAR VÍDEOS VIRAIS COM IA<small>500+ prompts por apenas R$ 19,90</small></a>
+  <p class="cta-secure">🔒 Pagamento 100% seguro</p>
+</div>
+
+<!-- ============ SOCIAL PROOF ============ -->
+<style>
+.testimonials {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+.testimonial {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.testimonial-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.testimonial-avatar {
+  width: 40px; height: 40px;
+  background: var(--bg-elevated);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+.testimonial-name { font-weight: 600; font-size: 0.9rem; }
+.testimonial-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 2px; }
+.testimonial p { font-size: 0.9rem; color: var(--text-muted); font-style: italic; }
+.testimonial-note {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+</style>
+<section class="section">
+  <h2 class="section-title">O que dizem quem já usa</h2>
+  <div class="testimonials">
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-avatar">👩</div>
+        <div>
+          <div class="testimonial-name">Substitua por depoimentos reais</div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+      <p>"Coloque aqui prints reais de WhatsApp de seus primeiros compradores. Depoimentos verdadeiros convertem muito mais."</p>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-avatar">👨</div>
+        <div>
+          <div class="testimonial-name">Substitua por depoimentos reais</div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+      <p>"Use mensagens de texto verdadeiras, com nome e foto real. Nunca invente depoimentos."</p>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-avatar">👩</div>
+        <div>
+          <div class="testimonial-name">Substitua por depoimentos reais</div>
+          <div class="testimonial-stars">★★★★★</div>
+        </div>
+      </div>
+      <p>"Prints de resultados (views, faturamento, engajamento) também funcionam como prova social."</p>
+    </div>
+  </div>
+  <p class="testimonial-note">Substitua os exemplos acima por capturas de tela reais dos seus clientes</p>
+</section>
+
+<!-- ============ WHO IS IT FOR ============ -->
+<style>
+.for-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+.for-list li {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.for-list li .check { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+</style>
+<section class="section">
+  <h2 class="section-title">Para quem é o VÍDEO CASH?</h2>
+  <ul class="for-list">
+    <li><span class="check">✓</span> Criadores de conteúdo que querem postar todos os dias sem gravar</li>
+    <li><span class="check">✓</span> Donos de e-commerce que precisam de vídeos de produto profissionais</li>
+    <li><span class="check">✓</span> Afiliados que querem criativos para ads sem contratar videomaker</li>
+    <li><span class="check">✓</span> Social media managers que precisam de volume de conteúdo</li>
+    <li><span class="check">✓</span> Qualquer pessoa que quer ganhar dinheiro com IA sem mostrar o rosto</li>
+  </ul>
+</section>
+
+<!-- ============ BONUS STACK ============ -->
+<style>
+.bonus-stack { margin-top: 8px; display: flex; flex-direction: column; gap: 14px; }
+.bonus-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.bonus-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--gold);
+}
+.bonus-tag {
+  display: inline-block;
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.bonus-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+.bonus-card p { font-size: 0.88rem; color: var(--text-muted); }
+.bonus-value { font-size: 0.82rem; color: var(--gold); font-weight: 600; margin-top: 8px; }
+</style>
+<section class="section">
+  <h2 class="section-title">E ainda leva 5 bônus exclusivos 🎁</h2>
+  <div class="bonus-stack">
+    <div class="bonus-card">
+      <span class="bonus-tag">Bônus 1</span>
+      <h3>Gerador de Roteiros Virais</h3>
+      <p>Prompts que transformam qualquer ideia em roteiro de vídeo curto: hook + desenvolvimento + CTA prontos para gravar.</p>
+      <div class="bonus-value">Valor: R$ 29,00 → GRÁTIS</div>
+    </div>
+    <div class="bonus-card">
+      <span class="bonus-tag">Bônus 2</span>
+      <h3>Kit Avatar Consistente</h3>
+      <p>Planilha + prompts para manter o mesmo rosto e personagem em todos os vídeos gerados com IA.</p>
+      <div class="bonus-value">Valor: R$ 27,00 → GRÁTIS</div>
+    </div>
+    <div class="bonus-card">
+      <span class="bonus-tag">Bônus 3</span>
+      <h3>50 Hooks Magnéticos</h3>
+      <p>Os 50 primeiros segundos que mais pararam scroll em 2026, adaptados para vídeo IA.</p>
+      <div class="bonus-value">Valor: R$ 19,00 → GRÁTIS</div>
+    </div>
+    <div class="bonus-card">
+      <span class="bonus-tag">Presente 1</span>
+      <h3>Mapa das IAs Gratuitas</h3>
+      <p>Guia completo com todas as ferramentas gratuitas para gerar vídeo, foto e áudio com IA.</p>
+      <div class="bonus-value">Valor: R$ 37,00 → GRÁTIS</div>
+    </div>
+    <div class="bonus-card">
+      <span class="bonus-tag">Presente 2</span>
+      <h3>Guia de Monetização Rápida</h3>
+      <p>5 formas comprovadas de ganhar dinheiro com vídeos de IA: afiliado, UGC, e-commerce, agência e canais.</p>
+      <div class="bonus-value">Valor: R$ 47,00 → GRÁTIS</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<style>
+.pricing-box {
+  background: var(--bg-card);
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: center;
+  margin-top: 8px;
+  position: relative;
+}
+.pricing-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: #000;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 6px 20px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+.pricing-original {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+.pricing-current {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 3.5rem);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.pricing-current small { font-size: 0.4em; color: var(--text-muted); font-weight: 500; }
+.pricing-savings {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+.pricing-items {
+  list-style: none;
+  text-align: left;
+  margin: 20px auto 0;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pricing-items li { font-size: 0.88rem; color: var(--text-muted); }
+.pricing-items li .check { color: var(--accent); margin-right: 6px; }
+</style>
+<section class="section" id="checkout">
+  <div class="pricing-box">
+    <div class="pricing-badge">90% de desconto</div>
+    <p class="pricing-original">De R$ 197,00</p>
+    <p class="pricing-current">R$ 19<small>,90</small></p>
+    <p class="pricing-savings">Você economiza R$ 177,10 hoje</p>
+    <ul class="pricing-items">
+      <li><span class="check">✓</span> 500+ prompts de vídeo IA (8 categorias)</li>
+      <li><span class="check">✓</span> Bônus 1: Gerador de Roteiros Virais (R$ 29)</li>
+      <li><span class="check">✓</span> Bônus 2: Kit Avatar Consistente (R$ 27)</li>
+      <li><span class="check">✓</span> Bônus 3: 50 Hooks Magnéticos (R$ 19)</li>
+      <li><span class="check">✓</span> Presente 1: Mapa das IAs Gratuitas (R$ 37)</li>
+      <li><span class="check">✓</span> Presente 2: Guia de Monetização Rápida (R$ 47)</li>
+      <li><span class="check">✓</span> Tutorial em vídeo passo a passo</li>
+      <li><span class="check">✓</span> Licença comercial inclusa</li>
+      <li><span class="check">✓</span> Atualizações vitalícias</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CTA 3 ============ -->
+<div class="cta-wrap" style="padding-top: 24px;">
+  <a href="COLE_SEU_LINK_KIWIFY_AQUI" class="cta-btn" target="_blank">QUERO APROVEITAR O DESCONTO DE 90%<small>Pagamento único · Acesso imediato</small></a>
+  <p class="cta-secure">🔒 Seus dados estão protegidos · Garantia de 7 dias</p>
+</div>
+
+<!-- ============ GUARANTEE ============ -->
+<style>
+.guarantee {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 8px;
+}
+.guarantee-icon {
+  flex-shrink: 0;
+  width: 72px; height: 72px;
+  background: var(--accent-glow);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  border: 2px solid var(--accent);
+}
+.guarantee-text h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+.guarantee-text p { font-size: 0.9rem; color: var(--text-muted); }
+@media (max-width: 500px) {
+  .guarantee { flex-direction: column; text-align: center; }
+}
+</style>
+<section class="section">
+  <div class="guarantee">
+    <div class="guarantee-icon">🛡️</div>
+    <div class="guarantee-text">
+      <h3>Garantia Incondicional de 7 Dias</h3>
+      <p>Se por qualquer motivo você não ficar satisfeito, basta pedir e devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia. O risco é todo nosso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<style>
+.faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.faq-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 16px 20px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-q .arrow { transition: transform 0.2s; font-size: 0.8rem; color: var(--text-muted); }
+.faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+.faq-a {
+  display: none;
+  padding: 0 20px 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.faq-item.open .faq-a { display: block; }
+</style>
+<section class="section">
+  <h2 class="section-title">Perguntas Frequentes</h2>
+  <div class="faq-list">
+    <div class="faq-item open">
+      <button class="faq-q">Preciso saber programar ou entender de IA? <span class="arrow">▼</span></button>
+      <div class="faq-a">Não. Os prompts são prontos para copiar e colar. Você só precisa escolher a categoria, colar na IA e gerar. O tutorial em vídeo mostra tudo passo a passo.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Quais IAs de vídeo posso usar? <span class="arrow">▼</span></button>
+      <div class="faq-a">Os prompts são otimizados para Kling 3.0, Google Veo 3.1 e Seedance 2.0 — as três melhores IAs de vídeo de 2026. Muitos prompts também funcionam em outras ferramentas como Runway e Luma.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">As IAs são gratuitas? <span class="arrow">▼</span></button>
+      <div class="faq-a">Sim, todas oferecem um plano gratuito. O Presente 1 (Mapa das IAs Gratuitas) mostra exatamente como usar cada uma sem pagar nada.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Posso usar os vídeos para fins comerciais? <span class="arrow">▼</span></button>
+      <div class="faq-a">Sim. A licença comercial está inclusa. Você pode usar os vídeos em anúncios, redes sociais, e-commerce, canais do YouTube e qualquer outro fim comercial.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Recebo atualizações? <span class="arrow">▼</span></button>
+      <div class="faq-a">Sim, atualizações vitalícias. Sempre que novas IAs ou técnicas surgirem, novos prompts são adicionados à biblioteca sem custo adicional.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">E se eu não gostar? <span class="arrow">▼</span></button>
+      <div class="faq-a">Você tem 7 dias de garantia incondicional. Se não ficar satisfeito por qualquer motivo, basta pedir e devolvemos 100% do seu dinheiro.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Como recebo o produto? <span class="arrow">▼</span></button>
+      <div class="faq-a">Imediatamente após a confirmação do pagamento, você recebe o acesso por e-mail. É 100% digital — pode acessar pelo celular ou computador.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<style>
+.final-cta {
+  background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg) 100%);
+  border-top: 1px solid var(--border);
+  padding: 48px 20px;
+  text-align: center;
+}
+.final-cta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+.final-cta p { color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem; }
+.final-timer {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--danger);
+  margin-bottom: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.exit-link {
+  display: block;
+  margin-top: 16px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+</style>
+<section class="final-cta">
+  <h2>Última chance: 500+ Prompts por R$ 19,90</h2>
+  <p>Quando o timer chegar a zero, o preço volta para R$ 197.</p>
+  <div class="final-timer">⏰ <span id="timer2">09:59</span></div>
+  <a href="COLE_SEU_LINK_KIWIFY_AQUI" class="cta-btn" target="_blank">SIM, QUERO GARANTIR MEUS PROMPTS AGORA<small>Acesso imediato · Garantia de 7 dias</small></a>
+  <p class="cta-secure">🔒 Pagamento 100% seguro · SSL criptografado</p>
+  <span class="exit-link">Não, prefiro continuar gerando lixo com prompts genéricos</span>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 20px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.footer a { color: var(--text-muted); text-decoration: underline; }
+</style>
+<footer class="footer">
+  <p>VÍDEO CASH © 2026 — Todos os direitos reservados</p>
+  <p>Este produto não garante ganhos financeiros. Os resultados variam conforme dedicação e aplicação.</p>
+  <p><a href="#">Termos de Uso</a> · <a href="#">Política de Privacidade</a> · <a href="#">Contato</a></p>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+// Timer countdown
+function startTimer(display, minutes, seconds) {
+  let total = minutes * 60 + seconds;
+  const tick = () => {
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    display.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    if (total <= 0) return;
+    total--;
+    setTimeout(tick, 1000);
+  };
+  tick();
+}
+const t1 = document.getElementById('timer');
+const t2 = document.getElementById('timer2');
+startTimer(t1, 9, 59);
+startTimer(t2, 9, 59);
+
+// FAQ toggles
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.parentElement.classList.toggle('open');
+  });
+});
+
+// Fake viewer count
+const viewerEl = document.getElementById('viewers');
+setInterval(() => {
+  const change = Math.random() > 0.5 ? 1 : -1;
+  let val = parseInt(viewerEl.textContent) + change;
+  if (val < 280) val = 280;
+  if (val > 350) val = 350;
+  viewerEl.textContent = val;
+}, 3000);
+</script>
+</body>
+</html>
